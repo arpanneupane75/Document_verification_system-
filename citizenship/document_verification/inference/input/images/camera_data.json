@@ -5,22 +5,22 @@
         "blur_check": {
             "status": true,
             "message": "Image is clear.",
-            "laplacian_variance": 273.03285744987653
+            "laplacian_variance": 198.73221683950618
         },
         "brightness_check": {
             "status": true,
             "message": "Brightness is adequate.",
-            "brightness": 144.94382222222222
+            "brightness": 135.2476888888889
         },
         "distance_check": {
             "status": true,
-            "message": "Face is at 44.00 cm.",
-            "distance": 44.0
+            "message": "Face is at 36.50 cm.",
+            "distance": 36.5
         },
         "blink_detected": {
             "status": true,
-            "message": "25 blinks detected.",
-            "blink_count": 25
+            "message": "24 blinks detected.",
+            "blink_count": 24
         }
     }
 }

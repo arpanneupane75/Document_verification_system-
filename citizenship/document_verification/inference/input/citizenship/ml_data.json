@@ -1,73 +1,73 @@
 {
     "success": true,
     "document_type": {
-        "citizenship_back": "2.3485396e-07",
-        "citizenship_front": "9.660065e-05",
-        "id_card": "0.9998735",
-        "random": "2.9644276e-05"
+        "citizenship_back": "1.6754217e-05",
+        "citizenship_front": "0.9990734",
+        "id_card": "0.00076159934",
+        "random": "0.00014817299"
     },
     "face_recognition": {
         "success": true,
-        "similarity_percentage": 49.99022573210807,
-        "face_distance": 0.707175892320234,
+        "similarity_percentage": 65.92582980903325,
+        "face_distance": 0.5837308471458978,
         "face_locations": [
             [
-                221,
-                320,
-                296,
-                245
+                511,
+                236,
+                666,
+                81
             ],
             [
-                47,
+                55,
                 162,
-                121,
+                130,
                 88
             ]
         ],
         "match_results": [
-            false
+            true
         ],
         "all_face_locations_img1": [
             [
-                221,
-                320,
-                296,
-                245
+                511,
+                236,
+                666,
+                81
             ]
         ],
         "all_face_locations_img2": [
             [
-                47,
+                55,
                 162,
-                121,
+                130,
                 88
             ]
         ]
     },
     "ocr_extraction": {
         "name": {
-            "value": "GANESH THARU",
-            "match": "GANESH THARU",
-            "similarity": "100%",
-            "start": 67,
-            "end": 79
+            "value": "Arpan Neupane",
+            "match": null,
+            "similarity": "0%",
+            "start": null,
+            "end": null
         },
         "roll": {
-            "value": "PUR077BCT035",
-            "match": "PUR077BCT035",
-            "similarity": "100%",
-            "start": 80,
-            "end": 92
+            "value": "PUR077BCT001",
+            "match": null,
+            "similarity": "0%",
+            "start": null,
+            "end": null
         },
         "dob": {
-            "value": "2058-12-14",
-            "match": "2058-12-14",
-            "similarity": "100%",
-            "start": 143,
-            "end": 153
+            "value": "2057-12-07",
+            "match": "33-07-84-00743",
+            "similarity": "50%",
+            "start": 339,
+            "end": 353
         },
         "citizenship": {
-            "value": "343243243243",
+            "value": "545453543",
             "match": null,
             "similarity": "0%",
             "start": null,
@@ -81,7 +81,7 @@
             "end": null
         },
         "email": {
-            "value": "ganesh@gmail.com",
+            "value": "arpanneupane75@gmail.com",
             "match": null,
             "similarity": "0%",
             "start": null,
