@@ -1,17 +1,17 @@
-# Python
+# Python bytecode and compiled files
 *.pyc
 __pycache__/
 *.pyo
 *.pyd
 *.sqlite3
 
-# Virtual environment
+# Virtual environment folders
 venv310/
 env/
 .venv/
 .env/
 
-# Django stuff:
+# Django stuff
 *.log
 *.pot
 *.pyc
@@ -21,7 +21,7 @@ media/
 staticfiles/
 static/
 
-# IDE and Editor files:
+# IDE and Editor files
 .vscode/
 .idea/
 *.swp
@@ -50,13 +50,35 @@ dist/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Uploaded files (if you do not want to track uploads in your repo)
+# Uploaded files (not to track)
 citizenship_documents/
 citizenship/finger/
-
 
 # Media files
 media/
 
-# Misc
+# Miscellaneous
 *.bak
+
+# Large model files (exclude from git)
+citizenship/document_verification/inference/models/trocr/part_3/nepali_ocr_model/
+citizenship/document_verification/document classifier/best_model_4class.keras
+static/models/shape_predictor_68_face_landmarks.dat
+
+# TensorFlow and PyTorch binaries
+*.h5
+*.keras
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.dylib
+*.so
+
+# TensorFlow specific compiled libs
+**/libtensorflow_*.dylib
+**/libtorch_*.dylib
+**/_pywrap_tpu_embedding.so
+
+# OpenCV binaries
+**/cv2/cv2.abi3.so
