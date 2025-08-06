@@ -1,0 +1,7 @@
+2025-02-24 16:18:20,334 - WARNING - Using CPU. Note: This module is much faster with a GPU.
+2025-02-24 16:18:26,474 - ERROR - Face recognition failed:
+Traceback (most recent call last):
+  File "/Users/arpanneupane75/Downloads/test - Copy/test/inference/backend_use.py", line 230, in main
+    face_rec_result = FaceRecognitionResult(**face_rec_data)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: FaceRecognitionResult.__init__() got an unexpected keyword argument 'face_locations'

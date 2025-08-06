@@ -1,0 +1,607 @@
+
+{% load citizenship_filters %}
+{% load dict_extras %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f8f8f8;
+      color: #333;
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    h1, h2 {
+      color: #0056b3;
+      margin-bottom: 15px;
+    }
+    .card {
+      margin-bottom: 1.5rem;
+    }
+    .table th {
+      width: 40%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="text-center mb-4">Document Processing Results</h1>
+  
+  
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h2 class="h5 mb-0">Document Classification</h2>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-bordered mb-0">
+          <tbody>
+            <tr>
+              <th>Back Image</th>
+              <td>{% if ml_data.document_type.citizenship_back is not None %}{{ ml_data.document_type.citizenship_back|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+  
+            </tr>
+            <tr>
+              <th>Front Image</th>
+              <td>{% if ml_data.document_type.citizenship_front is not None %}{{ ml_data.document_type.citizenship_front|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+            <tr>
+              <th>Random</th>
+              <td>{% if ml_data.document_type.random is not None %}{{ ml_data.document_type.random|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+            <tr>
+              <th>Idcard</th>
+              <td>{% if ml_data.document_type.id_card is not None %}{{ ml_data.document_type.id_card|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+  <div class="card">
+    <div class="card-header bg-success text-white">
+      <h2 class="h5 mb-0">Face Recognition</h2>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr>
+            <th>Similarity Percentage</th>
+            <td>{{ ml_data.face_recognition.similarity_percentage|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Face Distance</th>
+            <td>{{ ml_data.face_recognition.face_distance|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Face Locations</th>
+            <td>{{ ml_data.face_recognition.face_locations|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Match Results</th>
+            <td>{{ ml_data.face_recognition.match_results|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>All Face Locations (Img1)</th>
+            <td>{{ ml_data.face_recognition.all_face_locations_img1|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>All Face Locations (Img2)</th>
+            <td>{{ ml_data.face_recognition.all_face_locations_img2|default_if_none:'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-warning text-white">
+      <h2 class="h5 mb-0">Fingerprint Detection</h2>
+    </div>
+    <div class="card-body p-0">
+      {% if ml_data.fingerprint_data %}
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Image Side</th>
+              <th>Printed Logo</th>
+              <th>Silver Patch</th>
+              <th>Stamped Logo</th>
+              <th>Thumb Print</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Front</th>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Printed_logo == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Silver_patch == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Stamped_logo == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>N/A</td> <!-- Thumbprint is only on the back -->
+            </tr>
+            <tr>
+              <th>Back</th>
+              <td>N/A</td> <!-- Logos are only on the front -->
+              <td>N/A</td>
+              <td>N/A</td>
+              
+              <td>
+               Present
+              </td>
+            </tr>
+          </tbody> 
+          
+        </table>
+      {% else %}
+        <div class="p-3">No Fingerprint data found.</div>
+      {% endif %}
+    </div>
+  </div>
+ 
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <h2 class="h5 mb-0">OCR Detection</h2>
+    </div>
+    <div class="card-body p-0">
+      {% if ml_data and ml_data.ocr_extraction %}
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+            <th>Similarity</th>
+            <th>Match</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, info in ml_data.ocr_extraction.items %}
+            <tr>
+              <th>{{ key }}</th> <!-- Display the field name -->
+              <td>{{ info.value|default_if_none:"N/A" }}</td>  <!-- Display the value -->
+              <td>{{ info.similarity|default_if_none:"N/A" }}</td> <!-- Display the similarity -->
+              <td>{{ info.match|default_if_none:"N/A" }}</td>  <!-- Display the match -->
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4">No OCR data found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <div class="p-3">No OCR data found.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      <h2 class="h5 mb-0">Camera Data</h2>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr>
+            <th>Status</th>
+            <td>{{ camera_data.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Message</th>
+            <td>{{ camera_data.message|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Blur Check - Status</th>
+            <td>{{ camera_data.validation_results.blur_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blur Check - Message</th>
+            <td>{{ camera_data.validation_results.blur_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blur Check - Laplacian Variance</th>
+            <td>{{ camera_data.validation_results.blur_check.laplacian_variance|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Brightness Check - Status</th>
+            <td>{{ camera_data.validation_results.brightness_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Brightness Check - Message</th>
+            <td>{{ camera_data.validation_results.brightness_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Brightness Check - Brightness</th>
+            <td>{{ camera_data.validation_results.brightness_check.brightness|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Distance Check - Status</th>
+            <td>{{ camera_data.validation_results.distance_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Distance Check - Message</th>
+            <td>{{ camera_data.validation_results.distance_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Distance Check - Distance</th>
+            <td>{{ camera_data.validation_results.distance_check.distance|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Blink Detected - Status</th>
+            <td>{{ camera_data.validation_results.blink_detected.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blink Detected - Message</th>
+            <td>{{ camera_data.validation_results.blink_detected.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blink Detected - Count</th>
+            <td>{{ camera_data.validation_results.blink_detected.blink_count|default_if_none:'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html> 
+
+
+
+
+
+
+{% comment %} 
+
+
+
+
+
+###with verification
+{% load dict_extras %}
+{% load citizenship_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f8f8f8;
+      color: #333;
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    h1, h2 {
+      color: #0056b3;
+      margin-bottom: 15px;
+    }
+    .card {
+      margin-bottom: 1.5rem;
+    }
+    .table th {
+      width: 40%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="text-center mb-4">Document Processing Results</h1>
+
+    {% with ocr_data=ml_data.ocr_extraction face_similarity=ml_data.face_recognition.similarity_percentage %}
+      {% if ocr_data %}
+        {% with total_similarity=ocr_data|dict_sum:'similarity' count=ocr_data|length %}
+          {% if count > 0 %}
+            {% with average_ocr_similarity=total_similarity|float_divide:count %}
+              {% with final_score=average_ocr_similarity|multiply:0.5|add:face_similarity|multiply:0.5 %}
+                {% if final_score > 90 %}
+                  <div class="alert alert-success text-center" role="alert">
+                    <h4 class="alert-heading">User Verified!</h4>
+                    <p>Final Verification Score: {{ final_score|floatformat:2 }}%</p>
+                  </div>
+                {% elif final_score >= 75 %}
+                  <div class="alert alert-warning text-center" role="alert">
+                    <h4 class="alert-heading">Requires Admin Review</h4>
+                    <p>Final Verification Score: {{ final_score|floatformat:2 }}%</p>
+                  </div>
+                {% else %}
+                  <div class="alert alert-danger text-center" role="alert">
+                    <h4 class="alert-heading">User Not Verified</h4>
+                    <p>Final Verification Score: {{ final_score|floatformat:2 }}%</p>
+                  </div>
+                {% endif %}
+              {% endwith %}
+            {% endwith %}
+          {% else %}
+            <div class="alert alert-info text-center" role="alert">
+              <h4 class="alert-heading">Insufficient Data</h4>
+              <p>Not enough OCR data available to calculate a final score.</p>
+            </div>
+          {% endif %}
+        {% endwith %}
+      {% else %}
+        <div class="alert alert-info text-center" role="alert">
+          <h4 class="alert-heading">No Data Available</h4>
+          <p>Neither OCR nor Face Recognition data is available to calculate a final score.</p>
+        </div>
+      {% endif %}
+    {% endwith %}
+  
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h2 class="h5 mb-0">Document Classification</h2>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-bordered mb-0">
+          <tbody>
+            <tr>
+              <th>Back Image</th>
+              <td>{% if ml_data.document_type.citizenship_back is not None %}{{ ml_data.document_type.citizenship_back|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+  
+            </tr>
+            <tr>
+              <th>Front Image</th>
+              <td>{% if ml_data.document_type.citizenship_front is not None %}{{ ml_data.document_type.citizenship_front|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+            <tr>
+              <th>Random</th>
+              <td>{% if ml_data.document_type.random is not None %}{{ ml_data.document_type.random|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+            <tr>
+              <th>Idcard</th>
+              <td>{% if ml_data.document_type.id_card is not None %}{{ ml_data.document_type.id_card|multiply_percentage:100 }}{% else %}N/A{% endif %}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+  <div class="card">
+    <div class="card-header bg-success text-white">
+      <h2 class="h5 mb-0">Face Recognition</h2>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr>
+            <th>Similarity Percentage</th>
+            <td>{{ ml_data.face_recognition.similarity_percentage|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Face Distance</th>
+            <td>{{ ml_data.face_recognition.face_distance|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Face Locations</th>
+            <td>{{ ml_data.face_recognition.face_locations|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Match Results</th>
+            <td>{{ ml_data.face_recognition.match_results|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>All Face Locations (Img1)</th>
+            <td>{{ ml_data.face_recognition.all_face_locations_img1|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>All Face Locations (Img2)</th>
+            <td>{{ ml_data.face_recognition.all_face_locations_img2|default_if_none:'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-warning text-white">
+      <h2 class="h5 mb-0">Fingerprint Detection</h2>
+    </div>
+    <div class="card-body p-0">
+      {% if ml_data.fingerprint_data %}
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Image Side</th>
+              <th>Printed Logo</th>
+              <th>Silver Patch</th>
+              <th>Stamped Logo</th>
+              <th>Thumb Print</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Front</th>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Printed_logo == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Silver_patch == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>
+                {% if ml_data.fingerprint_data.front_image_detection.Stamped_logo == 1 %}
+                  Present
+                {% else %}
+                  Absent
+                {% endif %}
+              </td>
+              <td>N/A</td> <!-- Thumbprint is only on the back -->
+            </tr>
+            <tr>
+              <th>Back</th>
+              <td>N/A</td> <!-- Logos are only on the front -->
+              <td>N/A</td>
+              <td>N/A</td>
+              
+              <td>
+               Present
+              </td>
+            </tr>
+          </tbody> 
+          
+        </table>
+      {% else %}
+        <div class="p-3">No Fingerprint data found.</div>
+      {% endif %}
+    </div>
+  </div>
+ 
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <h2 class="h5 mb-0">OCR Detection</h2>
+    </div>
+    <div class="card-body p-0">
+      {% if ml_data and ml_data.ocr_extraction %}
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+            <th>Similarity</th>
+            <th>Match</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, info in ml_data.ocr_extraction.items %}
+            <tr>
+              <th>{{ key }}</th> <!-- Display the field name -->
+              <td>{{ info.value|default_if_none:"N/A" }}</td>  <!-- Display the value -->
+              <td>{{ info.similarity|default_if_none:"N/A" }}</td> <!-- Display the similarity -->
+              <td>{{ info.match|default_if_none:"N/A" }}</td>  <!-- Display the match -->
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4">No OCR data found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <div class="p-3">No OCR data found.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      <h2 class="h5 mb-0">Camera Data</h2>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr>
+            <th>Status</th>
+            <td>{{ camera_data.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Message</th>
+            <td>{{ camera_data.message|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Blur Check - Status</th>
+            <td>{{ camera_data.validation_results.blur_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blur Check - Message</th>
+            <td>{{ camera_data.validation_results.blur_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blur Check - Laplacian Variance</th>
+            <td>{{ camera_data.validation_results.blur_check.laplacian_variance|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Brightness Check - Status</th>
+            <td>{{ camera_data.validation_results.brightness_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Brightness Check - Message</th>
+            <td>{{ camera_data.validation_results.brightness_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Brightness Check - Brightness</th>
+            <td>{{ camera_data.validation_results.brightness_check.brightness|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Distance Check - Status</th>
+            <td>{{ camera_data.validation_results.distance_check.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Distance Check - Message</th>
+            <td>{{ camera_data.validation_results.distance_check.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Distance Check - Distance</th>
+            <td>{{ camera_data.validation_results.distance_check.distance|default_if_none:'N/A' }}</td>
+          </tr>
+          
+          <tr>
+            <th>Blink Detected - Status</th>
+            <td>{{ camera_data.validation_results.blink_detected.status|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blink Detected - Message</th>
+            <td>{{ camera_data.validation_results.blink_detected.message|default_if_none:'N/A' }}</td>
+          </tr>
+          <tr>
+            <th>Blink Detected - Count</th>
+            <td>{{ camera_data.validation_results.blink_detected.blink_count|default_if_none:'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>  {% endcomment %}

@@ -1,0 +1,91 @@
+{
+    "success": true,
+    "document_type": {
+        "citizenship_back": "2.3485396e-07",
+        "citizenship_front": "9.660065e-05",
+        "id_card": "0.9998735",
+        "random": "2.9644276e-05"
+    },
+    "face_recognition": {
+        "success": true,
+        "similarity_percentage": 49.99022573210807,
+        "face_distance": 0.707175892320234,
+        "face_locations": [
+            [
+                221,
+                320,
+                296,
+                245
+            ],
+            [
+                47,
+                162,
+                121,
+                88
+            ]
+        ],
+        "match_results": [
+            false
+        ],
+        "all_face_locations_img1": [
+            [
+                221,
+                320,
+                296,
+                245
+            ]
+        ],
+        "all_face_locations_img2": [
+            [
+                47,
+                162,
+                121,
+                88
+            ]
+        ]
+    },
+    "ocr_extraction": {
+        "name": {
+            "value": "GANESH THARU",
+            "match": "GANESH THARU",
+            "similarity": "100%",
+            "start": 67,
+            "end": 79
+        },
+        "roll": {
+            "value": "PUR077BCT035",
+            "match": "PUR077BCT035",
+            "similarity": "100%",
+            "start": 80,
+            "end": 92
+        },
+        "dob": {
+            "value": "2058-12-14",
+            "match": "2058-12-14",
+            "similarity": "100%",
+            "start": 143,
+            "end": 153
+        },
+        "citizenship": {
+            "value": "343243243243",
+            "match": null,
+            "similarity": "0%",
+            "start": null,
+            "end": null
+        },
+        "mobile": {
+            "value": "9869540374",
+            "match": null,
+            "similarity": "0%",
+            "start": null,
+            "end": null
+        },
+        "email": {
+            "value": "ganesh@gmail.com",
+            "match": null,
+            "similarity": "0%",
+            "start": null,
+            "end": null
+        }
+    }
+}
