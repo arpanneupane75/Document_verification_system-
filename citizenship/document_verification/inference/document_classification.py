@@ -3,9 +3,14 @@ import numpy as np
 import tensorflow as tf
 import matplotlib.pyplot as plt
 import traceback # Import for detailed error messages
+from django.conf import settings  
+import os
 
+
+BASE_DIR = settings.BASE_DIR if hasattr(settings, 'BASE_DIR') else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Load model
-model_path = "/Users/arpanneupane75/Final/test/citizenship/document_verification/document classifier/best_model_4class.keras"
+# model_path = "/Users/arpanneupane75/Final/test/citizenship/document_verification/document classifier/best_model_4class.keras"
+model_path = os.path.join(BASE_DIR, "test", "citizenship", "document_verification", "document classifier", "best_model_4class.keras")
 try:
     print(f"Attempting to load model from: {model_path}")
     model = tf.keras.models.load_model(model_path)

@@ -6,11 +6,22 @@ from PIL import Image
 import matplotlib.pyplot as plt
 
 from text_detection import text_detection
+from django.conf import settings  # if running inside Django
 
-# Load your fine-tuned Nepali OCR model and processor
-processor = AutoProcessor.from_pretrained("/Users/arpanneupane75/Final/test/citizenship/document_verification/inference/models/trocr/part_3/nepali_ocr_processor", use_fast=False)
-model = VisionEncoderDecoderModel.from_pretrained("/Users/arpanneupane75/Final/test/citizenship/document_verification/inference/models/trocr/part_3/nepali_ocr_model")
+BASE_DIR = settings.BASE_DIR if hasattr(settings, 'BASE_DIR') else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# # Load your fine-tuned Nepali OCR model and processor
+# processor = AutoProcessor.from_pretrained("/Users/arpanneupane75/Final/test/citizenship/document_verification/inference/models/trocr/part_3/nepali_ocr_processor", use_fast=False)
+# model = VisionEncoderDecoderModel.from_pretrained("/Users/arpanneupane75/Final/test/citizenship/document_verification/inference/models/trocr/part_3/nepali_ocr_model")
+# Load OCR processor and model
+processor = AutoProcessor.from_pretrained(
+    os.path.join(BASE_DIR, "test", "citizenship", "document_verification", "inference", "models", "trocr", "part_3", "nepali_ocr_processor"),
+    use_fast=False
+)
+
+model = VisionEncoderDecoderModel.from_pretrained(
+    os.path.join(BASE_DIR, "test", "citizenship", "document_verification", "inference", "models", "trocr", "part_3", "nepali_ocr_model")
+)
 
 def ocr_detect(path):
     # Open and preprocess the image

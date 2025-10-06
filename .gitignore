@@ -81,4 +81,4 @@ static/models/shape_predictor_68_face_landmarks.dat
 **/_pywrap_tpu_embedding.so
 
 # OpenCV binaries
-**/cv2/cv2.abi3.so
+**/cv2/cv2.abi3.s

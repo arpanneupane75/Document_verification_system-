@@ -8,11 +8,14 @@ import cv2
 import numpy as np
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
-
+from django.conf import settings
+BASE_DIR = settings.BASE_DIR if hasattr(settings, 'BASE_DIR') else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # === Load YOLOv8 models for fingerprint/logo detection ===
 # These are trained weights for front and back side of the citizenship card
-front_model_path = r"/Users/arpanneupane75/Final/test/citizenship/finger/front_best.pt"
-back_model_path = r"/Users/arpanneupane75/Final/test/citizenship/finger/back_best.pt"
+# front_model_path = r"/Users/arpanneupane75/Final/test/citizenship/finger/front_best.pt"
+# back_model_path = r"/Users/arpanneupane75/Final/test/citizenship/finger/back_best.pt"
+front_model_path = os.path.join(BASE_DIR, "test", "citizenship", "finger", "front_best.pt")
+back_model_path = os.path.join(BASE_DIR, "test", "citizenship", "finger", "back_best.pt")
 
 front_model = YOLO(front_model_path)  # Model for front-side objects
 back_model = YOLO(back_model_path)    # Model for back-side objects (thumb print)

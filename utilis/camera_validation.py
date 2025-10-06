@@ -14,8 +14,14 @@ from scipy.interpolate import interp1d
 logging.basicConfig(level=logging.INFO)
 
 # Initialize Dlib for face and landmark detection
+
+import os
+
+
+BASE_DIR = settings.BASE_DIR if hasattr(settings, 'BASE_DIR') else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 detector = dlib.get_frontal_face_detector()
-predictor_path = "/Users/arpanneupane75/Final/test/static/models/shape_predictor_68_face_landmarks.dat"
+predictor_path = os.path.join(BASE_DIR, "test", "static", "models", "shape_predictor_68_face_landmarks.dat")
 
 # Load the shape predictor within a try block
 try:
